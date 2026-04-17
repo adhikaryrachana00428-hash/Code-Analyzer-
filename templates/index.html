@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Code Intelligence</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #05070f;
+      color: #e5e7eb;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+   
+    .container {
+      display: flex;
+      height: calc(100vh - 60px);
+    }
+
+    
+    .left {
+      width: 50%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .label {
+      font-size: 13px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    textarea {
+      flex: 1;
+      background: #0b1220;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 16px;
+      color: #e5e7eb;
+      font-family: monospace;
+      font-size: 14px;
+      outline: none;
+      resize: none;
+      transition: 0.2s;
+    }
+
+    textarea:focus {
+      border-color: #23143e;
+      box-shadow: 0 0 0 1px #25173e;
+    }
+
+    button {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: linear-gradient(135deg, #170633, #181434);
+      color: white;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(124,58,237,0.4);
+    }
+
+    
+    .right {
+      width: 50%;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .title {
+      font-size: 16px;
+      margin-bottom: 16px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .card {
+      background: #0b1220;
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .empty {
+      opacity: 0.5;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .green {
+      background: rgba(34,197,94,0.15);
+      color: #4ade80;
+    }
+
+    .yellow {
+      background: rgba(234,179,8,0.15);
+      color: #fde047;
+    }
+
+    .red {
+      background: rgba(239,68,68,0.15);
+      color: #f87171;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    h3 {
+      margin: 0 0 8px 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+
+<div class="navbar">
+  <div class="logo">PYTHON CODE ANALYZER</div>
+</div>
+
+
+<div class="container">
+
+ 
+  <div class="left">
+    <div class="label">CODE INPUT AREA</div>
+
+    <textarea id="code" placeholder="ENTER YOUR PYTHON CODE HERE..."></textarea>
+
+    <button onclick="analyze()">Analyze Code</button>
+  </div>
+
+  
+  <div class="right">
+    <div class="title">Analysis</div>
+
+    <div class="card" id="complexity">
+      <div class="empty">Run analysis to see complexity</div>
+    </div>
+
+    <div class="card" id="insights">
+      <div class="empty">Insights will appear here</div>
+    </div>
+
+    <div class="card" id="suggestions">
+      <div class="empty">Suggestions will appear here</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
